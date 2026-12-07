@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杏奈様へのご提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF4EE;
+    --cream:#F1E4DA;
+    --rose:#D8A3B2;
+    --rose-deep:#B06B7E;
+    --gold:#BE9A52;
+    --charcoal:#352A30;
+    --charcoal-soft:#5A4650;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;
+    color:var(--charcoal);
+    background:var(--ivory);
+    line-height:1.9;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Shippori Mincho','Cormorant Garamond',serif;
+  }
+  .en{
+    font-family:'Cormorant Garamond',serif;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- 花びら装飾 ---------- */
+  .petal{
+    position:absolute;
+    background:linear-gradient(135deg,var(--rose) 0%,var(--rose-deep) 100%);
+    border-radius:0% 100% 0% 100%;
+    opacity:.35;
+    animation:float 9s ease-in-out infinite;
+  }
+  .petal.gold{background:linear-gradient(135deg,var(--gold),#e4cf9c);}
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-18px) rotate(12deg);}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(216,163,178,.35), transparent 55%),
+      radial-gradient(circle at 80% 75%, rgba(190,154,82,.25), transparent 55%),
+      linear-gradient(180deg,#fffaf6 0%, var(--ivory) 100%);
+    overflow:hidden;
+    padding:120px 20px 80px;
+  }
+  .hero .petal:nth-child(1){width:90px;height:90px;top:12%;left:8%;}
+  .hero .petal:nth-child(2){width:50px;height:50px;top:70%;left:14%;animation-delay:2s;}
+  .hero .petal:nth-child(3){width:130px;height:130px;top:20%;right:10%;animation-delay:1s;}
+  .hero .petal:nth-child(4){width:60px;height:60px;bottom:10%;right:18%;animation-delay:3s;}
+
+  .badge{
+    display:inline-block;
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:.35em;
+    font-size:13px;
+    color:var(--rose-deep);
+    border:1px solid var(--rose);
+    padding:8px 22px;
+    border-radius:40px;
+    margin-bottom:34px;
+    background:rgba(255,255,255,.6);
+    backdrop-filter:blur(2px);
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,64px);
+    font-weight:800;
+    color:var(--charcoal);
+    letter-spacing:.06em;
+    line-height:1.5;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1 span{
+    color:var(--rose-deep);
+  }
+  .hero .en-sub{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(16px,2.4vw,22px);
+    color:var(--gold);
+    letter-spacing:.15em;
+    margin-top:22px;
+  }
+  .hero p.lead{
+    margin-top:28px;
+    font-size:16px;
+    color:var(--charcoal-soft);
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .hero .client{
+    margin-top:46px;
+    font-size:13px;
+    letter-spacing:.2em;
+    color:var(--charcoal-soft);
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:30px;left:50%;
+    transform:translateX(-50%);
+    width:1px;height:50px;
+    background:linear-gradient(var(--rose-deep),transparent);
+  }
+
+  /* ---------- 共通セクション見出し ---------- */
+  .sec-label{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:14px;
+    letter-spacing:.3em;
+    color:var(--gold);
+    display:block;
+    margin-bottom:14px;
+    text-align:center;
+  }
+  .sec-title{
+    font-size:clamp(26px,4vw,38px);
+    font-weight:800;
+    text-align:center;
+    margin-bottom:60px;
+    line-height:1.6;
+  }
+
+  /* ---------- 理解セクション ---------- */
+  .understand{
+    background:var(--charcoal);
+    color:#f3e9e3;
+    padding:110px 0;
+    position:relative;
+  }
+  .understand .sec-label{color:var(--gold);}
+  .understand .sec-title{color:#fff;}
+  .understand .sec-title span{color:var(--rose);}
+  .quote-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:28px;
+    margin-top:10px;
+  }
+  .quote-card{
+    border:1px solid rgba(255,255,255,.15);
+    padding:34px 30px;
+    border-radius:4px;
+    position:relative;
+    background:rgba(255,255,255,.03);
+  }
+  .quote-card::before{
+    content:"”";
+    font-family:'Cormorant Garamond',serif;
+    font-size:60px;
+    color:var(--gold);
+    position:absolute;
+    top:-6px;left:18px;
+    opacity:.5;
+  }
+  .quote-card h3{
+    font-size:17px;
+    color:#fff;
+    margin-bottom:12px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .quote-card p{
+    font-size:14px;
+    color:#d9c9cf;
+  }
+  .understand-note{
+    text-align:center;
+    margin-top:56px;
+    font-size:15px;
+    color:#e6cfd6;
+    max-width:640px;
+    margin-left:auto;margin-right:auto;
+  }
+  .understand-note strong{color:var(--rose);}
+
+  /* ---------- 価値セクション ---------- */
+  .value{
+    padding:120px 0 100px;
+    background:var(--ivory);
+  }
+  .value .sec-title span{color:var(--rose-deep);}
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+  }
+  .vcard{
+    background:#fff;
+    border-radius:6px;
+    padding:42px 28px 34px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(176,107,126,.08);
+    border:1px solid #f0e2e6;
+    transition:transform .3s ease;
+  }
+  .vcard:hover{transform:translateY(-6px);}
+  .icon{
+    width:62px;height:62px;
+    margin:0 auto 22px;
+    position:relative;
+  }
+  .icon.diamond div{
+    width:30px;height:30px;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    transform:rotate(45deg);
+    margin:14px auto;
+  }
+  .icon.ribbon{
+    display:flex;
+    justify-content:center;
+    gap:4px;
+  }
+  .icon.ribbon div{
+    width:22px;height:40px;
+    background:linear-gradient(180deg,var(--rose-deep),var(--rose));
+    margin-top:12px;
+  }
+  .icon.ribbon div:first-child{clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);}
+  .icon.ribbon div:last-child{clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);transform:scaleX(-1);}
+  .icon.circles{
+    position:relative;height:50px;
+  }
+  .icon.circles span{
+    position:absolute;
+    width:34px;height:34px;
+    border-radius:50%;
+    top:8px;
+    opacity:.85;
+  }
+  .icon.circles span:nth-child(1){background:var(--rose);left:8px;}
+  .icon.circles span:nth-child(2){background:var(--gold);left:28px;mix-blend-mode:multiply;}
+  .icon.flower{
+    position:relative;height:50px;
+  }
+  .icon.flower i{
+    position:absolute;
+    width:22px;height:22px;
+    background:var(--rose-deep);
+    border-radius:0 100% 0 100%;
+    top:14px;left:20px;
+  }
+  .icon.flower i:nth-child(2){transform:rotate(90deg);background:var(--rose);}
+  .icon.flower i:nth-child(3){transform:rotate(180deg);background:var(--gold);}
+  .icon.flower i:nth-child(4){transform:rotate(270deg);background:var(--rose);}
+  .icon.steps{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:5px;
+    height:50px;
+  }
+  .icon.steps div{width:12px;background:linear-gradient(180deg,var(--gold),var(--rose-deep));}
+  .icon.steps div:nth-child(1){height:18px;}
+  .icon.steps div:nth-child(2){height:30px;}
+  .icon.steps div:nth-child(3){height:44px;}
+
+  .vcard h3{
+    font-size:18px;
+    margin-bottom:14px;
+    font-weight:700;
+    color:var(--charcoal);
+    letter-spacing:.03em;
+  }
+  .vcard p{
+    font-size:14px;
+    color:#6b5a62;
+  }
+
+  /* ---------- フロー / スケジュール ---------- */
+  .flow{
+    background:var(--cream);
+    padding:120px 0 110px;
+    position:relative;
+  }
+  .flow .sec-title span{color:var(--gold);}
+  .timeline{
+    position:relative;
+    max-width:720px;
+    margin:0 auto;
+    padding-left:40px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:13px;top:6px;bottom:6px;
+    width:1px;
+    background:linear-gradient(var(--rose-deep),var(--gold));
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:50px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:attr(data-n);
+    position:absolute;
+    left:-40px;top:0;
+    width:28px;height:28px;
+    border-radius:50%;
+    background:#fff;
+    border:2px solid var(--rose-deep);
+    color:var(--rose-deep);
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tl-item h3{
+    font-size:18px;
+    margin-bottom:8px;
+    color:var(--charcoal);
+    font-weight:700;
+  }
+  .tl-item p{
+    font-size:14px;
+    color:#6b5a62;
+    max-width:520px;
+  }
+  .tl-item .tag{
+    display:inline-block;
+    margin-top:10px;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--rose-deep);
+    border:1px solid var(--rose);
+    padding:3px 12px;
+    border-radius:20px;
+  }
+
+  .plan-box{
+    max-width:720px;
+    margin:70px auto 0;
+    background:#fff;
+    border-radius:8px;
+    padding:36px 32px;
+    box-shadow:0 10px 30px rgba(176,107,126,.1);
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .plan-col{flex:1;min-width:200px;}
+  .plan-col h4{
+    font-size:13px;letter-spacing:.1em;
+    color:var(--gold);margin-bottom:10px;
+    font-weight:700;
+  }
+  .plan-col .px{
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px;color:var(--charcoal);
+  }
+  .plan-col p{font-size:13px;color:#6b5a62;margin-top:6px;}
+  .plan-arrow{
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:var(--rose-deep);
+  }
+
+  /* ---------- クロージング ---------- */
+  .closing{
+    position:relative;
+    padding:130px 0 120px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,.12), transparent 50%),
+      linear-gradient(135deg,var(--rose-deep) 0%, var(--charcoal) 85%);
+    color:#fff;
+    overflow:hidden;
+  }
+  .closing .petal{opacity:.18;}
+  .closing .petal:nth-child(1){width:140px;height:140px;top:10%;left:-30px;}
+  .closing .petal:nth-child(2){width:80px;height:80px;bottom:8%;right:6%;animation-delay:1.5s;}
+  .closing .en-sub{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:#f0d9c8;
+    letter-spacing:.2em;
+    font-size:15px;
+    margin-bottom:18px;
+    position:relative;z-index:2;
+  }
+  .closing h2{
+    font-size:clamp(26px,4.2vw,40px);
+    font-weight:800;
+    margin-bottom:24px;
+    position:relative;z-index:2;
+  }
+  .closing p{
+    max-width:520px;
+    margin:0 auto 42px;
+    font-size:15px;
+    color:#f3e4e9;
+    position:relative;z-index:2;
+  }
+  .cta-btn{
+    position:relative;z-index:2;
+    display:inline-block;
+    background:#fff;
+    color:var(--rose-deep);
+    font-weight:700;
+    padding:18px 48px;
+    border-radius:50px;
+    font-size:15px;
+    letter-spacing:.08em;
+    box-shadow:0 14px 30px rgba(0,0,0,.25);
+    transition:transform .25s ease;
+  }
+  .cta-btn:hover{transform:translateY(-4px);}
+  .closing .sub-info{
+    margin-top:34px;
+    font-size:12px;
+    color:#e9c9cf;
+    letter-spacing:.08em;
+    position:relative;z-index:2;
+  }
+
+  footer{
+    background:var(--charcoal);
+    color:#9c8790;
+    text-align:center;
+    padding:30px 20px;
+    font-size:12px;
+    letter-spacing:.1em;
+  }
+
+  @media (max-width:860px){
+    .quote-grid{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .card-grid{grid-template-columns:1fr;}
+    .plan-box{flex-direction:column;}
+    .plan-arrow{transform:rotate(90deg);}
+    .hero{padding-top:100px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="petal"></div>
+  <div class="petal gold"></div>
+  <div class="petal"></div>
+  <div class="petal gold"></div>
+  <div class="wrap">
+    <span class="badge">PROPOSAL BY KAIROS</span>
+    <h1>キレイは、<span>仕事</span>になる。</h1>
+    <div class="en-sub">— for her new chapter —</div>
+    <p class="lead">
+      女性求人LPは、ただの募集ページではありません。<br>
+      「ここで働く私」を想像させる、小さな憧れの入り口です。
+    </p>
+    <div class="client">杏奈06 様　女性求人LP制作　ご提案資料 / Kairos</div>
+  </div>
+  <div class="scroll-cue"></div>
+</section>
+
+<!-- 理解セクション -->
+<section class="understand">
+  <div class="wrap">
+    <span class="sec-label">Understanding</span>
+    <h2 class="sec-title">ご依頼を、こう読み解きました。<br><span>「印象に残る」は、偶然では作れない。</span></h2>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <h3>「AIっぽい」「簡素」は避けたい</h3>
+        <p>素材を並べただけのLPでは、応募者の心は動きません。業界の外側にある高級美容・ブライダルの世界観を引用し、"この業界らしくない上質さ"を狙う必要があります。</p>
+      </div>
+      <div class="quote-card">
+        <h3>不安の払拭と、憧れの演出の両立</h3>
+        <p>求人である以上、安心感は絶対条件。けれどJILL STUART Beautyのようなときめきも欲しい。この相反する2つを、文章と配色のトーンで橋渡しします。</p>
+      </div>
+      <div class="quote-card">
+        <h3>5,000px→13,000pxへの柔軟な拡張</h3>
+        <p>まず見極めていただき、その後に本格ボリュームへ。後から破綻しないよう、最初から13,000pxを見据えた構成設計で着手します。</p>
+      </div>
+      <div class="quote-card">
+        <h3>長くても飽きない「緩急」</h3>
+        <p>写真訴求のセクションとテキスト訴求のセクションを意図的に交互配置。読むリズムをデザインすることが、最後まで読了させる鍵だと考えています。</p>
+      </div>
+    </div>
+
+    <p class="understand-note">
+      私たちがつくるのは「綺麗なLP」ではなく、<strong>「応募したくなる理由」が設計されたLP</strong>です。
+    </p>
+  </div>
+</section>
+
+<!-- 提供価値 -->
+<section class="value">
+  <div class="wrap">
+    <span class="sec-label" style="color:var(--rose-deep);">What We Provide</span>
+    <h2 class="sec-title">Kairosが<span>ご提供</span>できること</h2>
+
+    <div class="card-grid">
+      <div class="vcard">
+        <div class="icon diamond"><div></div></div>
+        <h3>高級×ときめきの両立設計</h3>
+        <p>Dior Beauty風の余白と質感、JILL STUART Beauty風の柔らかな曲線。相反する2つのトーンを、配色設計で破綻なく共存させます。</p>
+      </div>
+      <div class="vcard">
+        <div class="icon ribbon"><div></div><div></div></div>
+        <h3>不安を安心に変える文章構成</h3>
+        <p>既存LP・競合サイトのニュアンスを踏まえつつ、丸写しではない独自の訴求文へ再構成。応募への心理的ハードルを一つずつ外していきます。</p>
+      </div>
+      <div class="vcard">
+        <div class="icon circles"><span></span><span></span></div>
+        <h3>緩急のある読了体験</h3>
+        <p>写真を大きく見せるセクションと、じっくり読ませるテキストセクションを意図的に交互配置。13,000pxでも単調にさせません。</p>
+      </div>
+      <div class="vcard">
+        <div class="icon flower"><i></i><i></i><i></i><i></i></div>
+        <h3>既存画像の高品質な再構築</h3>
+        <p>新規撮影がなくても、トリミング・配色補正・レイアウト上の見せ方で「画像のクオリティが高い」と感じさせる構成に仕上げます。</p>
+      </div>
+      <div class="vcard">
+        <div class="icon steps"><div></div><div></div><div></div></div>
+        <h3>段階拡張・複数店舗展開に対応</h3>
+        <p>5,000px版での方向性確認→13,000px拡張、さらに他店舗展開まで、同一トーンを保ったまま柔軟にスケールできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 進め方 -->
+<section class="flow">
+  <div class="wrap">
+    <span class="sec-label" style="color:var(--gold);">Our Process</span>
+    <h2 class="sec-title">進め方と<span>スケジュール</span>イメージ</h2>
+
+    <div class="timeline">
+      <div class="tl-item" data-n="1">
+        <h3>ヒアリング・参考LPすり合わせ</h3>
+        <p>既存LPと参考サイトを拝見し、杏奈様が目指す「品があり、おしゃれで女性らしい」トーンの解像度を合わせます。</p>
+        <span class="tag">目安 1〜2日</span>
+      </div>
+      <div class="tl-item" data-n="2">
+        <h3>構成案・ラフ提案</h3>
+        <p>写真訴求／テキスト訴求の緩急を設計したワイヤーをご提案。文章の骨子も同時に共有します。</p>
+        <span class="tag">目安 2〜3日</span>
+      </div>
+      <div class="tl-item" data-n="3">
+        <h3>5,000pxデザイン制作</h3>
+        <p>まずは冒頭ボリュームを高クオリティで仕上げ、方向性をご確認いただきます。</p>
+        <span class="tag">目安 3〜4日</span>
+      </div>
+      <div class="tl-item" data-n="4">
+        <h3>フィードバック反映</h3>
+        <p>トーン・文章・配色について調整。ここで方向性を完全に固めます。</p>
+        <span class="tag">目安 1〜2日</span>
+      </div>
+      <div class="tl-item" data-n="5">
+        <h3>13,000pxへ拡張 / 他店舗展開</h3>
+        <p>確定した方向性のまま本格ボリュームへ拡張。ご希望があれば他店舗分も同時並行でご提案可能です。</p>
+        <span class="tag">要相談・早め対応可</span>
+      </div>
+    </div>
+
+    <div class="plan-box">
+      <div class="plan-col">
+        <h4>STEP A</h4>
+        <div class="px">5,000px</div>
+        <p>方向性確認用の初期ボリューム</p>
+      </div>
+      <div class="plan-arrow">→</div>
+      <div class="plan-col">
+        <h4>STEP B</h4>
+        <div class="px">13,000px</div>
+        <p>差額分のご契約で本格ボリュームへ拡張</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- クロージング -->
+<section class="closing">
+  <div class="petal"></div>
+  <div class="petal gold"></div>
+  <div class="wrap">
+    <div class="en-sub">Let's begin her story</div>
+    <h2>「ここで働きたい」と思える<br>一枚を、一緒につくりましょう。</h2>
+    <p>
+      まずは5,000pxから、トーンと質感をご確認ください。<br>
+      ご納得いただけましたら、13,000pxへ、そして他店舗展開へ。<br>
+      スピード対応も可能です。お気軽にご相談ください。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談・見積もりを依頼する</a>
+    <div class="sub-info">ご予算：5,000円〜130,000円の範囲で柔軟にお見積もりいたします</div>
+  </div>
+</section>
+
+<footer>
+  KAIROS — Web制作・システム開発チーム ／ 本ページは杏奈06様向けご提案資料です
+</footer>
+
+</body>
+</html>
